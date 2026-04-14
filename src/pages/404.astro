@@ -1,7 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<BaseLayout title="404 — Not found">
-  <h1 class="text-2xl font-bold mt-8">404</h1>
-  <p class="mt-2"><a href="/">Home →</a></p>
+<BaseLayout title="404 — 여기엔 없어요" description="페이지를 찾을 수 없어요.">
+  <section class="mt-20 text-center">
+    <p class="text-xs uppercase tracking-wider text-[var(--color-text-muted)]">404</p>
+    <h1 class="mt-2 text-3xl font-bold">여기엔 없어요.</h1>
+    <p class="mt-4 text-[var(--color-text-muted)]">찾는 페이지가 사라졌거나 주소가 잘못됐어요.</p>
+    <a href="/" class="inline-block mt-8 text-[var(--color-accent)]">Home →</a>
+  </section>
 </BaseLayout>
