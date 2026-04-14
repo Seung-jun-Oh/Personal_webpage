@@ -1,0 +1,29 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  description?: string;
+  date?: Date;
+  thumbnail?: string;
+  external?: boolean;
+}
+const { href, title, description, date, thumbnail, external = false } = Astro.props;
+const formatted = date
+  ? new Intl.DateTimeFormat('ko-KR', { dateStyle: 'medium', timeZone: 'Asia/Seoul' }).format(date)
+  : null;
+const rel = external ? 'noopener noreferrer' : undefined;
+const target = external ? '_blank' : undefined;
+---
+<a href={href} rel={rel} target={target}
+   class="block rounded-lg bg-[var(--color-surface)] border border-[var(--color-border)] overflow-hidden hover:-translate-y-0.5 transition">
+  {thumbnail && (
+    <div class="aspect-video bg-[var(--color-surface)]">
+      <img src={thumbnail} alt="" loading="lazy" class="w-full h-full object-cover" />
+    </div>
+  )}
+  <div class="p-4">
+    <h3 class="text-base font-semibold">{title}</h3>
+    {description && <p class="mt-1 text-sm text-[var(--color-text-muted)]">{description}</p>}
+    {formatted && <p class="mt-2 text-xs uppercase tracking-wider text-[var(--color-text-muted)]">{formatted}</p>}
+  </div>
+</a>
