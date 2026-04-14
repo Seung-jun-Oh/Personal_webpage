@@ -1,7 +1,15 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<BaseLayout title="About">
-  <h1 class="text-2xl font-bold mt-8">About</h1>
-  <p class="mt-2">Placeholder — filled in Task 16.</p>
+<BaseLayout title="About" description="Seungjun — 개인 아카이브 허브">
+  <article class="mt-8 prose">
+    <h1>About</h1>
+    <p>Seungjun입니다. 만든 것과 쓴 글을 여기 모아둬요.</p>
+
+    <h2>Links</h2>
+    <ul>
+      <li><a href="https://github.com/">GitHub</a></li>
+      <li><a href="mailto:hello@example.com">Email</a></li>
+    </ul>
+  </article>
 </BaseLayout>
