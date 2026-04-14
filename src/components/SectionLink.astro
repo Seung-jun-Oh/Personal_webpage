@@ -1,0 +1,8 @@
+---
+interface Props { href: string; label: string; count: number; }
+const { href, label, count } = Astro.props;
+---
+<a href={href} class="flex justify-between py-3 border-b border-[var(--color-border)] hover:text-[var(--color-accent)]">
+  <span>{label}</span>
+  <span class="text-[var(--color-text-muted)]">{count} →</span>
+</a>

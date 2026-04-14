@@ -1,7 +1,28 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionLink from '../components/SectionLink.astro';
+
+const isProd = import.meta.env.PROD;
+const count = async (name: 'demos' | 'projects' | 'writings' | 'watchlist') => {
+  const entries = await getCollection(name);
+  return entries.filter((e) => !isProd || !e.data.draft).length;
+};
+
+const [demos, projects, writings, watchlist] = await Promise.all([
+  count('demos'), count('projects'), count('writings'), count('watchlist')
+]);
 ---
 <BaseLayout title="Seungjun">
-  <h1 class="text-2xl font-bold mt-8">Seungjun</h1>
-  <p class="mt-2 text-sm">Placeholder home — filled in Task 15.</p>
+  <section class="mt-20">
+    <h1 class="text-3xl font-bold">Seungjun</h1>
+    <p class="mt-3 text-[var(--color-text-muted)]">개인 아카이브. 만든 것, 쓴 글, 모아둔 것들.</p>
+  </section>
+  <section class="mt-10">
+    <SectionLink href="/demos" label="Demos" count={demos} />
+    <SectionLink href="/projects" label="Projects" count={projects} />
+    <SectionLink href="/watchlist" label="Watchlist" count={watchlist} />
+    <SectionLink href="/writings" label="Writings" count={writings} />
+    <SectionLink href="/about" label="About" count={1} />
+  </section>
 </BaseLayout>
