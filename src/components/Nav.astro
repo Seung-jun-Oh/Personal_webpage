@@ -1,0 +1,15 @@
+---
+const links = [
+  { href: '/demos', label: 'Demos' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/watchlist', label: 'Watchlist' },
+  { href: '/writings', label: 'Writings' },
+  { href: '/about', label: 'About' }
+];
+---
+<nav class="flex items-center justify-between py-6 px-6 max-w-[920px] mx-auto">
+  <a href="/" class="font-bold">Seungjun</a>
+  <ul class="flex gap-4 text-sm">
+    {links.map(l => <li><a href={l.href}>{l.label}</a></li>)}
+  </ul>
+</nav>
