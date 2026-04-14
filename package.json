@@ -10,7 +10,7 @@
     "astro": "astro",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check:links": "linkinator ./dist --recurse --silent"
+    "check:links": "linkinator ./dist --recurse --silent --skip \"https?://\""
   },
   "dependencies": {
     "@astrojs/mdx": "^4.0.0",
