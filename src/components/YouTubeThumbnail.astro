@@ -1,0 +1,19 @@
+---
+import { parseYouTubeId, youtubeThumbnailUrl } from '../lib/youtube';
+
+interface Props {
+  url: string;
+  override?: string;
+  alt?: string;
+}
+const { url, override, alt = '' } = Astro.props;
+const src = override ?? youtubeThumbnailUrl(parseYouTubeId(url));
+const fallback = '/images/thumb-fallback.svg';
+---
+<img
+  src={src}
+  alt={alt}
+  loading="lazy"
+  class="w-full h-full object-cover"
+  onerror={`this.onerror=null;this.src='${fallback}';`}
+/>
