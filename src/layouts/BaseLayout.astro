@@ -16,6 +16,8 @@ const { title, description = 'Personal archive hub' } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="preload" href="/fonts/pretendard/Pretendard-Regular.subset.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/pretendard/Pretendard-SemiBold.subset.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="canonical" href={Astro.url.href} />
   </head>
   <body class="flex flex-col min-h-screen">
